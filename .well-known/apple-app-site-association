@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "BU6NRL64GR.dev.berkanaslan.dragyard"
+        ],
+        "components": [
+          {
+            "/": "/d/*",
+            "comment": "Junker Duel invites: /d/<6-digit code>"
+          }
+        ]
+      }
+    ]
+  }
+}

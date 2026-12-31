@@ -1,0 +1,173 @@
+/* Shared by every page (privacy policy, support and the duel invite, in every language of the
+   game). No web fonts. Written to the site by the game repo's `node scripts/site.mjs` from
+   site/site.css; spacing uses logical properties so the Arabic and Persian pages mirror by themselves.
+   Colours are the game's own (App/Views/Palette.swift): night, amber, neon cyan. */
+:root {
+  --night: #0D1120;
+  --amber: #FFB020;
+  --cyan: #21E6E6;
+  --purple: #6B2BD9;
+  --text: #1A1F33;
+  --muted: #5E6680;
+  --bg: #FFFFFF;
+  --card: #F3F5FB;
+  --border: #DFE3EE;
+  --link: #0E7C86;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #F1F3FA;
+    --muted: #9AA3B8;
+    --bg: #0D1120;
+    --card: #161C31;
+    --border: #2A3150;
+    --link: #21E6E6;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+.hero {
+  background: radial-gradient(ellipse at 50% 110%, #3a1a7a 0%, #1b1440 45%, var(--night) 100%);
+  color: #fff;
+  padding: 44px 24px 48px;
+  text-align: center;
+}
+.hero .brand {
+  display: block;
+  margin: 0 auto;
+  width: min(148px, 40vw);
+  height: auto;
+  border-radius: 22.5%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+.hero .name {
+  margin-top: 16px;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 0.32em;
+  color: var(--amber);
+}
+.hero h1 {
+  margin-top: 6px;
+  font-size: clamp(28px, 5vw, 40px);
+  font-weight: 850;
+  letter-spacing: -0.01em;
+}
+.hero .motto {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #D4D9E6;
+}
+.hero .store {
+  display: inline-block;
+  margin-top: 22px;
+  background: var(--amber);
+  color: var(--night);
+  text-decoration: none;
+  border-radius: 14px;
+  padding: 12px 28px;
+  font-size: 18px;
+  font-weight: 850;
+  line-height: 1.4;
+  box-shadow: 0 4px 0 #A8700A, 0 8px 22px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.hero .store:hover { transform: translateY(-1px); }
+.hero .store:active { transform: translateY(3px); box-shadow: 0 1px 0 #A8700A, 0 4px 12px rgba(0, 0, 0, 0.3); }
+.hero .lang {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.hero .lang a,
+.hero .lang summary {
+  color: #fff;
+  text-decoration: none;
+  border: 1.5px solid rgba(33, 230, 230, 0.6);
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  transition: background 0.2s;
+}
+.hero .lang a:hover,
+.hero .lang summary:hover { background: rgba(33, 230, 230, 0.14); }
+/* The language menu: plain HTML (details/summary), no script. */
+.hero .lang details { flex: 0 1 100%; }
+.hero .lang summary { display: inline-block; cursor: pointer; list-style: none; }
+.hero .lang summary::-webkit-details-marker { display: none; }
+.hero .lang summary::after { content: " ▾"; }
+.hero .lang details[open] summary::after { content: " ▴"; }
+.hero .lang .langs {
+  margin: 12px auto 0;
+  max-width: 600px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.hero .lang .langs a,
+.hero .lang .langs span {
+  border: 0;
+  padding: 5px 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.hero .lang .langs span { background: var(--amber); color: var(--night); }
+/* The duel invite: the code big, like the game's own code screen. */
+.hero .code {
+  margin: 22px 0 4px;
+  font-size: clamp(44px, 12vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--amber);
+}
+body.duel .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 44px 24px 80px;
+}
+.effective { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+.summary {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 36px;
+}
+.summary h2 { margin-top: 0; margin-bottom: 12px; }
+.summary ul { padding-inline-start: 20px; }
+.summary li { margin-bottom: 8px; }
+h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 38px 0 12px;
+}
+main > h2:first-child { margin-top: 0; }
+p { margin-bottom: 14px; }
+ul, ol { margin: 0 0 14px; margin-inline-start: 22px; }
+li { margin-bottom: 6px; }
+strong { font-weight: 700; }
+:lang(ja) em, :lang(ko) em, :lang(zh) em, :lang(ar) em, :lang(fa) em, :lang(hi) em { font-style: normal; font-weight: 600; }
+.mail { font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 18px 0; }
+th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 700; color: var(--muted); font-size: 13px; letter-spacing: 0.02em; }
+a { color: var(--link); }
+.translation { margin-top: 28px; color: var(--muted); font-size: 13.5px; }
